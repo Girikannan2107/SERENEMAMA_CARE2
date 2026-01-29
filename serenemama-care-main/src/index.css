@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Serenova Pink Gradient Theme */
+    --background: 350 100% 98%;
+    --foreground: 350 30% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 350 30% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 350 30% 20%;
+
+    /* Primary - Soft Rose Pink */
+    --primary: 350 80% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Light Blush */
+    --secondary: 350 60% 95%;
+    --secondary-foreground: 350 30% 25%;
+
+    /* Muted - Soft Pink Gray */
+    --muted: 350 30% 94%;
+    --muted-foreground: 350 20% 45%;
+
+    /* Accent - Warm Rose */
+    --accent: 340 70% 70%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive - Soft Coral */
+    --destructive: 0 65% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Sage Green */
+    --success: 150 40% 55%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Warm Peach */
+    --warning: 30 80% 65%;
+    --warning-foreground: 30 90% 20%;
+
+    /* Info - Soft Lavender */
+    --info: 280 50% 70%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 350 30% 90%;
+    --input: 350 30% 90%;
+    --ring: 350 80% 65%;
+
+    --radius: 1rem;
+
+    /* Custom Serenova Tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(350, 80%, 85%) 0%, hsl(340, 70%, 75%) 50%, hsl(330, 60%, 70%) 100%);
+    --gradient-subtle: linear-gradient(135deg, hsl(350, 100%, 98%) 0%, hsl(340, 80%, 95%) 100%);
+    --gradient-card: linear-gradient(145deg, hsla(0, 0%, 100%, 0.9) 0%, hsla(350, 60%, 98%, 0.8) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(0, 0%, 100%, 0.7) 0%, hsla(350, 40%, 98%, 0.5) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(350, 80%, 92%) 0%, hsl(340, 70%, 88%) 50%, hsl(350, 100%, 98%) 100%);
+    
+    --shadow-soft: 0 4px 20px -4px hsla(350, 60%, 50%, 0.15);
+    --shadow-card: 0 8px 32px -8px hsla(350, 50%, 40%, 0.12);
+    --shadow-elevated: 0 12px 40px -12px hsla(350, 60%, 40%, 0.18);
+    --shadow-glow: 0 0 40px -10px hsla(350, 80%, 65%, 0.4);
+
+    /* Chart Colors */
+    --chart-1: 350 80% 65%;
+    --chart-2: 340 60% 70%;
+    --chart-3: 150 40% 55%;
+    --chart-4: 30 80% 65%;
+    --chart-5: 280 50% 70%;
+
+    /* Sidebar */
+    --sidebar-background: 350 60% 97%;
+    --sidebar-foreground: 350 30% 25%;
+    --sidebar-primary: 350 80% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 350 40% 92%;
+    --sidebar-accent-foreground: 350 30% 25%;
+    --sidebar-border: 350 30% 90%;
+    --sidebar-ring: 350 80% 65%;
+  }
+
+  .dark {
+    --background: 350 30% 8%;
+    --foreground: 350 20% 95%;
+
+    --card: 350 25% 12%;
+    --card-foreground: 350 20% 95%;
+
+    --popover: 350 25% 12%;
+    --popover-foreground: 350 20% 95%;
+
+    --primary: 350 70% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 350 30% 18%;
+    --secondary-foreground: 350 20% 90%;
+
+    --muted: 350 25% 20%;
+    --muted-foreground: 350 20% 65%;
+
+    --accent: 340 60% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 150 35% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 30 70% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 280 45% 55%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 350 25% 20%;
+    --input: 350 25% 20%;
+    --ring: 350 70% 60%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(350, 50%, 25%) 0%, hsl(340, 45%, 20%) 100%);
+    --gradient-subtle: linear-gradient(135deg, hsl(350, 30%, 10%) 0%, hsl(340, 25%, 12%) 100%);
+    --gradient-card: linear-gradient(145deg, hsla(350, 25%, 14%, 0.9) 0%, hsla(340, 20%, 12%, 0.8) 100%);
+
+    --sidebar-background: 350 25% 10%;
+    --sidebar-foreground: 350 20% 90%;
+    --sidebar-primary: 350 70% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 350 25% 18%;
+    --sidebar-accent-foreground: 350 20% 90%;
+    --sidebar-border: 350 25% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-white/20 rounded-2xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  .gradient-bg {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(20px);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .pulse-soft {
+    animation: pulse-soft 3s ease-in-out infinite;
+  }
+
+  .float-gentle {
+    animation: float-gentle 6s ease-in-out infinite;
+  }
+
+  .shimmer {
+    animation: shimmer 2s linear infinite;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsla(350, 80%, 90%, 0.3) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+  }
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
